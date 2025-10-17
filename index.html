@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamash Joyería Fina | Lima</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de color para un tema oscuro/dorado -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1e293b', // Slate-800
+                        'accent-gold': '#fcd34d', // Amber-300
+                        'secondary-gold': '#fbbf24', // Amber-400
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para el gradiente del botón y el texto */
+        .gold-gradient-bg {
+            background: linear-gradient(90deg, #fcd34d 0%, #fbbf24 100%);
+            transition: all 0.3s ease;
+        }
+        .gold-gradient-bg:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .gold-text-shadow {
+            text-shadow: 0 0 5px rgba(252, 211, 77, 0.5);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-primary-dark text-gray-100 font-sans antialiased">
+
+    <!-- Encabezado y Navegación -->
+    <header class="sticky top-0 z-50 bg-primary-dark shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="text-3xl font-extrabold tracking-wider text-accent-gold gold-text-shadow">
+                    JAMASH
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Inicio</a>
+                    <a href="#coleccion" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Colección</a>
+                    <a href="#servicios" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Servicios</a>
+                    <a href="#contacto" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Contacto</a>
+                </nav>
+
+                <!-- Botón de Menú Móvil -->
+                <button id="menu-button" class="md:hidden p-2 text-accent-gold rounded-md focus:outline-none focus:ring-2 focus:ring-secondary-gold">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil (Oculto por defecto) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-gray-700">
+                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Inicio</a>
+                <a href="#coleccion" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Colección</a>
+                <a href="#servicios" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Servicios</a>
+                <a href="#contacto" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Hero -->
+        <section id="inicio" class="relative overflow-hidden pt-20 pb-28 sm:py-32 bg-gray-900 border-b border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-6">
+                    <span class="block text-accent-gold gold-text-shadow">Artesanía que Trasciende,</span>
+                    <span class="block mt-2 text-white">Belleza que Perdura.</span>
+                </h1>
+                <p class="mt-4 text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto">
+                    Jamash Joyería Fina: Diseños exclusivos creados en el corazón de Lima, Perú, para celebrar tus momentos más preciosos.
+                </p>
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="#coleccion" class="gold-gradient-bg text-primary-dark font-bold py-3 px-8 rounded-full shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
+                        Explorar Colección
+                    </a>
+                    <!-- ENLACE A WHATSAPP ACTUALIZADO -->
+                    <a href="https://wa.me/51951250214?text=Hola,%20quisiera%20pedir%20una%20cita%20en%20Jamash%20Joyería." target="_blank" class="bg-transparent border border-gray-400 text-gray-100 font-medium py-3 px-8 rounded-full hover:bg-gray-800 transition duration-300">
+                        Agenda una Cita
+                    </a>
+                </div>
+            </div>
+            <!-- Fondo sutil de partículas/patrón -->
+            <div class="absolute inset-0 opacity-10">
+                <!--  -->
+                <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1000 1000">
+                    <defs>
+                        <pattern id="dot-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <circle cx="1" cy="1" r="0.5" fill="#fcd34d"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#dot-pattern)"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Sección Colección Destacada -->
+        <section id="coleccion" class="py-20 bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-white">Nuestra Colección</h2>
+                    <p class="mt-3 text-xl text-accent-gold">Descubre las piezas más exclusivas de la temporada.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Producto 1: Anillo de Diamantes -->
+                    <div class="bg-primary-dark border border-gray-800 rounded-xl overflow-hidden shadow-2xl transition transform hover:scale-[1.02] duration-500">
+                        <div class="h-64 bg-gray-800 flex items-center justify-center p-4">
+                            <!-- Placeholder de Imagen -->
+                            <img src="https://placehold.co/400x400/1f2937/fcd34d?text=Anillo+de+Diamantes" class="w-full h-full object-cover rounded-lg" alt="Anillo de Diamantes en Oro Blanco" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f2937/fcd34d?text=Anillo+de+Diamantes';">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-semibold text-accent-gold mb-2">Anillo de Diamantes</h3>
+                            <p class="text-gray-400 mb-4">Oro Blanco 18K y Diamante Central</p>
+                            <span class="text-2xl font-bold text-white block mb-4">S/ 4,500</span>
+                            <a href="#" class="gold-gradient-bg text-primary-dark font-bold py-2 px-6 rounded-full text-sm">
+                                Ver Detalle
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2: Collar de Perlas -->
+                    <div class="bg-primary-dark border border-gray-800 rounded-xl overflow-hidden shadow-2xl transition transform hover:scale-[1.02] duration-500">
+                        <div class="h-64 bg-gray-800 flex items-center justify-center p-4">
+                            <!-- Placeholder de Imagen -->
+                            <img src="https://placehold.co/400x400/1f2937/fcd34d?text=Collar+de+Perlas" class="w-full h-full object-cover rounded-lg" alt="Collar de Perlas Cultivadas" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f2937/fcd34d?text=Collar+de+Perlas';">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-semibold text-accent-gold mb-2">Collar de Perlas</h3>
+                            <p class="text-gray-400 mb-4">Perlas cultivadas Akoya y cierre de Oro</p>
+                            <span class="text-2xl font-bold text-white block mb-4">S/ 2,800</span>
+                            <a href="#" class="gold-gradient-bg text-primary-dark font-bold py-2 px-6 rounded-full text-sm">
+                                Ver Detalle
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Producto 3: Aretes de Oro -->
+                    <div class="bg-primary-dark border border-gray-800 rounded-xl overflow-hidden shadow-2xl transition transform hover:scale-[1.02] duration-500">
+                        <div class="h-64 bg-gray-800 flex items-center justify-center p-4">
+                            <!-- Placeholder de Imagen -->
+                            <img src="https://placehold.co/400x400/1f2937/fcd34d?text=Aretes+de+Oro" class="w-full h-full object-cover rounded-lg" alt="Aretes de Oro con Esmeraldas" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f2937/fcd34d?text=Aretes+de+Oro';">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-2xl font-semibold text-accent-gold mb-2">Aretes de Oro</h3>
+                            <p class="text-gray-400 mb-4">Oro Amarillo 24K con Esmeraldas</p>
+                            <span class="text-2xl font-bold text-white block mb-4">S/ 3,100</span>
+                            <a href="#" class="gold-gradient-bg text-primary-dark font-bold py-2 px-6 rounded-full text-sm">
+                                Ver Detalle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Servicios/Acerca de -->
+        <section id="servicios" class="py-20 bg-gray-800 border-t border-b border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl font-extrabold text-white mb-4">Nuestros Servicios</h2>
+                        <p class="text-gray-300 text-lg mb-6">
+                            Jamash ofrece un servicio de joyería completo, asegurando que cada pieza no solo sea hermosa, sino también personal y duradera.
+                        </p>
+                        <ul class="space-y-4 text-gray-200">
+                            <li class="flex items-start">
+                                <span class="text-accent-gold mr-3">💎</span>
+                                Diseño Personalizado y Creación de Piezas Únicas
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent-gold mr-3">🛠️</span>
+                                Restauración y Reparación de Joyas Antiguas
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent-gold mr-3">🔍</span>
+                                Evaluación y Certificación de Gemas y Metales Preciosos
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-accent-gold mr-3">💍</span>
+                                Ajuste y Grabado para Anillos de Compromiso y Matrimonio
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-primary-dark p-8 rounded-xl shadow-2xl">
+                        <h3 class="text-3xl font-bold text-accent-gold mb-4">Hecho en Lima con Pasión</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Desde nuestro taller en Lima, combinamos técnicas tradicionales con innovación moderna para forjar piezas que narran historias. Somos artesanos dedicados a la calidad, la ética y la belleza atemporal, llevando la distinción peruana a cada joya que creamos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto" class="py-20 bg-primary-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-white">Contáctanos</h2>
+                    <p class="mt-3 text-xl text-accent-gold">Visítanos en nuestra tienda en Lima o escríbenos.</p>
+                </div>
+
+                <div class="max-w-xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl border border-gray-700">
+                    <form onsubmit="showSuccessMessage(event)">
+                        <div class="mb-4">
+                            <label for="nombre" class="block text-sm font-medium text-gray-400">Nombre Completo</label>
+                            <input type="text" id="nombre" name="nombre" required class="mt-1 block w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white focus:ring-accent-gold focus:border-accent-gold transition duration-300">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-400">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white focus:ring-accent-gold focus:border-accent-gold transition duration-300">
+                        </div>
+                        <div class="mb-6">
+                            <label for="mensaje" class="block text-sm font-medium text-gray-400">Mensaje / Consulta</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" required class="mt-1 block w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white focus:ring-accent-gold focus:border-accent-gold transition duration-300"></textarea>
+                        </div>
+                        <button type="submit" class="w-full gold-gradient-bg text-primary-dark font-bold py-3 px-4 rounded-full shadow-lg hover:shadow-xl transition duration-300">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                    <div id="success-message" class="hidden mt-6 p-4 bg-green-900 border border-green-700 text-green-200 rounded-lg text-center font-medium">
+                        ¡Gracias! Tu mensaje ha sido enviado exitosamente. Nos pondremos en contacto pronto.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-900 border-t border-gray-700 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <!-- Columna 1: Logo y Copyright -->
+                <div>
+                    <a href="#" class="text-2xl font-extrabold tracking-wider text-accent-gold gold-text-shadow">
+                        JAMASH
+                    </a>
+                    <p class="mt-3 text-sm text-gray-400">© 2025 Jamash Joyería Fina. Todos los derechos reservados.</p>
+                </div>
+
+                <!-- Columna 2: Ubicación -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-3">Ubicación Central</h4>
+                    <p class="text-gray-400 text-sm">
+                        Av. Las Camelias 456<br>
+                        San Isidro, Lima, Perú<br>
+                        (Atención con previa cita)
+                    </p>
+                </div>
+
+                <!-- Columna 3: Contacto y Redes -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-3">Contáctanos</h4>
+                    <!-- ENLACE A WHATSAPP Y NÚMERO ACTUALIZADO -->
+                    <p class="text-gray-400 text-sm">
+                        WhatsApp: <a href="https://wa.me/51951250214" target="_blank" class="text-accent-gold hover:text-secondary-gold">+51 951 250 214</a><br>
+                        Email: info@jamashjoyeria.pe
+                    </p>
+                    <div class="mt-4 flex justify-center md:justify-start space-x-4">
+                        <!-- Iconos de Redes Sociales (usando iconos de texto/emoji como alternativa simple) -->
+                        <a href="#" class="text-xl text-accent-gold hover:text-secondary-gold transition">📘</a>
+                        <a href="#" class="text-xl text-accent-gold hover:text-secondary-gold transition">📸</a>
+                        <a href="#" class="text-xl text-accent-gold hover:text-secondary-gold transition">📌</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp (Nuevo) -->
+    <a href="https://wa.me/51951250214?text=Hola,%20estoy%20interesado%20en%20sus%20joyas." target="_blank" class="fixed bottom-6 right-6 z-50 p-4 rounded-full gold-gradient-bg shadow-2xl transition transform hover:scale-110 duration-300 group" aria-label="Chatear por WhatsApp">
+        <!-- SVG Icono de WhatsApp -->
+        <svg class="w-6 h-6 text-primary-dark" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.001 0C6.183 0 1.5 4.683 1.5 10.501c0 2.946 1.258 5.614 3.298 7.48L3.102 21.05l3.226-1.048c1.693.923 3.663 1.458 5.673 1.458 5.817 0 10.5-4.683 10.5-10.501C22.5 4.683 17.817 0 12.001 0zm4.5 14.187c-.125.25-.375.312-.625.187-.812-.437-1.875-.937-2.937-1.375-.125-.063-.25-.125-.312-.25s-.125-.25-.062-.375c.062-.125.187-.312.312-.437s.25-.187.312-.25c.062-.063.125-.125.187-.187.187-.187.187-.312 0-.5s-.375-.937-.562-1.312c-.125-.25-.25-.312-.437-.312-.125 0-.25 0-.375.062-.125.063-.375.063-.625.312-.25.25-.687.625-.875.875-.187.187-.375.312-.375.5s.125.312.25.5c.062.125.125.187.187.25.125.125.25.25.437.437.437.437.812.875 1.187 1.187.5.5.937.625 1.312.625.187 0 .375-.062.5-.187.187-.125.437-.5.562-.75s.125-.5.125-.75z"/>
+        </svg>
+        <span class="sr-only">WhatsApp Chat</span>
+    </a>
+    
+    <script>
+        // Funcionalidad del Menú Móvil
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+
+        menuButton.addEventListener('click', () => {
+            const isExpanded = mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', !isExpanded);
+            menuIconClose.classList.toggle('hidden', isExpanded);
+        });
+
+        // Cierra el menú móvil al hacer click en un enlace
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // Mensaje de éxito del formulario
+        function showSuccessMessage(event) {
+            event.preventDefault(); // Detiene el envío real del formulario
+            
+            const successMessage = document.getElementById('success-message');
+            const form = event.target;
+            
+            // Mostrar mensaje de éxito
+            successMessage.classList.remove('hidden');
+            
+            // Opcional: limpiar el formulario después de un breve retraso
+            setTimeout(() => {
+                form.reset();
+                // Opcional: ocultar el mensaje de éxito después de 5 segundos
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
