@@ -1,343 +1,936 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jamash Joyería Fina | Lima</title>
-    <!-- Carga de Tailwind CSS -->
+    <title>YALLE GO Logistics S.A.C. | Micro-Fulfillment & Logística e-Commerce</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configuración de color para un tema oscuro/dorado -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'primary-dark': '#1e293b', // Slate-800
-                        'accent-gold': '#fcd34d', // Amber-300
-                        'secondary-gold': '#fbbf24', // Amber-400
+                        yalle: {
+                            night: '#0A1128',     /* Azul Noche Profundo */
+                            nightLight: '#1C2541',/* Azul Noche Secundario */
+                            nightCard: '#131C38', /* Tarjetas */
+                            red: '#E63946',       /* Rojo Vibrante Yalle */
+                            redHover: '#D62839',  /* Rojo Hover */
+                            blueAccent: '#0066FF',/* Azul Acento Tech */
+                            emerald: '#10B981',   /* Verde Estado */
+                            slateText: '#94A3B8'
+                        }
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Estilos personalizados para el gradiente del botón y el texto */
-        .gold-gradient-bg {
-            background: linear-gradient(90deg, #fcd34d 0%, #fbbf24 100%);
-            transition: all 0.3s ease;
-        }
-        .gold-gradient-bg:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-        }
-        .gold-text-shadow {
-            text-shadow: 0 0 5px rgba(252, 211, 77, 0.5);
-        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .bg-night-gradient { background: linear-gradient(135deg, #0A1128 0%, #030712 100%); }
+        .red-gradient { background: linear-gradient(135deg, #E63946 0%, #B91C1C 100%); }
+        .glass-card { background: rgba(19, 28, 56, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-nav { background: rgba(10, 17, 40, 0.90); backdrop-filter: blur(12px); }
+        .red-glow { box-shadow: 0 0 25px rgba(230, 57, 70, 0.35); }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
 </head>
-<body class="bg-primary-dark text-gray-100 font-sans antialiased">
+<body class="bg-yalle-night text-slate-100 min-h-screen flex flex-col justify-between selection:bg-yalle-red selection:text-white">
 
-    <!-- Encabezado y Navegación -->
-    <header class="sticky top-0 z-50 bg-primary-dark shadow-lg">
+    <header class="sticky top-0 z-50 glass-nav border-b border-slate-800 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo -->
-                <a href="#" class="text-3xl font-extrabold tracking-wider text-accent-gold gold-text-shadow">
-                    JAMASH
-                </a>
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('home')">
+                    <div class="w-11 h-11 red-gradient rounded-xl flex items-center justify-center text-white text-2xl font-extrabold shadow-lg red-glow">
+                        Y
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black tracking-tight text-white">YALLE<span class="text-yalle-red">GO!</span></span>
+                        <span class="block text-[10px] font-semibold text-slate-400 tracking-wider uppercase -mt-1">Logistics S.A.C.</span>
+                    </div>
+                </div>
 
-                <!-- Menú Desktop -->
-                <nav class="hidden md:flex space-x-8">
-                    <a href="#inicio" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Inicio</a>
-                    <a href="#coleccion" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Colección</a>
-                    <a href="#servicios" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Servicios</a>
-                    <a href="#contacto" class="text-sm font-medium hover:text-secondary-gold transition duration-300">Contacto</a>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold">
+                    <button onclick="switchTab('home')" class="nav-btn hover:text-yalle-red transition-colors text-white" id="nav-home">Inicio</button>
+                    <button onclick="switchTab('services')" class="nav-btn hover:text-yalle-red transition-colors text-slate-300" id="nav-services">Servicios</button>
+                    <button onclick="switchTab('pricing')" class="nav-btn hover:text-yalle-red transition-colors text-slate-300" id="nav-pricing">Tarifario</button>
+                    <button onclick="switchTab('calculator')" class="nav-btn hover:text-yalle-red transition-colors text-slate-300" id="nav-calculator">Calculadora</button>
+                    <button onclick="switchTab('investors')" class="nav-btn hover:text-yalle-red transition-colors text-slate-300" id="nav-investors">Inversionistas</button>
                 </nav>
 
-                <!-- Botón de Menú Móvil -->
-                <button id="menu-button" class="md:hidden p-2 text-accent-gold rounded-md focus:outline-none focus:ring-2 focus:ring-secondary-gold">
-                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                        <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+                <!-- Header Actions -->
+                <div class="hidden sm:flex items-center space-x-4">
+                    <button onclick="switchTab('portal')" class="px-4 py-2.5 rounded-xl border border-yalle-red/40 text-slate-200 hover:bg-yalle-red/10 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-square-poll-vertical text-yalle-red"></i> Portal Clientes
+                    </button>
+                    <a href="https://wa.me/51912793823?text=Hola%20YALLE%20GO,%20deseo%20cotizar%20servicios%20de%20micro-fulfillment" target="_blank" class="px-5 py-2.5 rounded-xl red-gradient text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-all red-glow flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Cotizar
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Menú Móvil (Oculto por defecto) -->
-        <div id="mobile-menu" class="hidden md:hidden">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-gray-700">
-                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Inicio</a>
-                <a href="#coleccion" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Colección</a>
-                <a href="#servicios" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Servicios</a>
-                <a href="#contacto" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 hover:text-secondary-gold">Contacto</a>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-yalle-nightLight border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <button onclick="switchTab('home')" class="block w-full text-left py-2 text-white font-medium hover:text-yalle-red">Inicio</button>
+            <button onclick="switchTab('services')" class="block w-full text-left py-2 text-slate-300 hover:text-yalle-red">Servicios</button>
+            <button onclick="switchTab('pricing')" class="block w-full text-left py-2 text-slate-300 hover:text-yalle-red">Tarifario</button>
+            <button onclick="switchTab('calculator')" class="block w-full text-left py-2 text-slate-300 hover:text-yalle-red">Calculadora</button>
+            <button onclick="switchTab('investors')" class="block w-full text-left py-2 text-slate-300 hover:text-yalle-red">Inversionistas</button>
+            <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
+                <button onclick="switchTab('portal')" class="w-full py-2.5 rounded-xl border border-yalle-red/40 text-slate-200 text-xs font-bold uppercase tracking-wider text-center">
+                    Portal Clientes
+                </button>
+                <a href="https://wa.me/51912793823" target="_blank" class="w-full py-2.5 rounded-xl red-gradient text-white text-xs font-bold uppercase tracking-wider text-center">
+                    Contacto WhatsApp
+                </a>
             </div>
         </div>
     </header>
 
-    <main>
-        <!-- Sección Hero -->
-        <section id="inicio" class="relative overflow-hidden pt-20 pb-28 sm:py-32 bg-gray-900 border-b border-gray-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-6">
-                    <span class="block text-accent-gold gold-text-shadow">Artesanía que Trasciende,</span>
-                    <span class="block mt-2 text-white">Belleza que Perdura.</span>
-                </h1>
-                <p class="mt-4 text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto">
-                    Jamash Joyería Fina: Diseños exclusivos creados en el corazón de Lima, Perú, para celebrar tus momentos más preciosos.
-                </p>
-                <div class="mt-10 flex justify-center space-x-4">
-                    <a href="#coleccion" class="gold-gradient-bg text-primary-dark font-bold py-3 px-8 rounded-full shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-105">
-                        Explorar Colección
-                    </a>
-                    <!-- ENLACE A WHATSAPP ACTUALIZADO -->
-                    <a href="https://wa.me/51951250214?text=Hola,%20quisiera%20pedir%20una%20cita%20en%20Jamash%20Joyería." target="_blank" class="bg-transparent border border-gray-400 text-gray-100 font-medium py-3 px-8 rounded-full hover:bg-gray-800 transition duration-300">
-                        Agenda una Cita
-                    </a>
-                </div>
-            </div>
-            <!-- Fondo sutil de partículas/patrón -->
-            <div class="absolute inset-0 opacity-10">
-                <!--  -->
-                <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1000 1000">
-                    <defs>
-                        <pattern id="dot-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                            <circle cx="1" cy="1" r="0.5" fill="#fcd34d"/>
-                        </pattern>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#dot-pattern)"/>
-                </svg>
-            </div>
-        </section>
+    <main id="app-container" class="flex-grow">
 
-        <!-- Sección Colección Destacada -->
-        <section id="coleccion" class="py-20 bg-gray-900">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 class="text-4xl font-extrabold text-white">Nuestra Colección</h2>
-                    <p class="mt-3 text-xl text-accent-gold">Descubre las piezas más exclusivas de la temporada.</p>
-                </div>
+        <section id="tab-home" class="view-tab relative overflow-hidden py-16 lg:py-24">
+            <!-- Background Glow Elements -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-yalle-red/15 rounded-full blur-[140px] pointer-events-none"></div>
+            <div class="absolute top-1/3 right-10 w-[350px] h-[350px] bg-yalle-blueAccent/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Producto 1: Anillo de Diamantes -->
-                    <div class="bg-primary-dark border border-gray-800 rounded-xl overflow-hidden shadow-2xl transition transform hover:scale-[1.02] duration-500">
-                        <div class="h-64 bg-gray-800 flex items-center justify-center p-4">
-                            <!-- Placeholder de Imagen -->
-                            <img src="https://placehold.co/400x400/1f2937/fcd34d?text=Anillo+de+Diamantes" class="w-full h-full object-cover rounded-lg" alt="Anillo de Diamantes en Oro Blanco" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f2937/fcd34d?text=Anillo+de+Diamantes';">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-8">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-yalle-red/10 border border-yalle-red/30 text-yalle-red text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2.5 h-2.5 rounded-full bg-yalle-red animate-ping"></span>
+                            Centro Operador de Micro-Fulfillment • San Martín de Porres
                         </div>
-                        <div class="p-6 text-center">
-                            <h3 class="text-2xl font-semibold text-accent-gold mb-2">Anillo de Diamantes</h3>
-                            <p class="text-gray-400 mb-4">Oro Blanco 18K y Diamante Central</p>
-                            <span class="text-2xl font-bold text-white block mb-4">S/ 4,500</span>
-                            <a href="#" class="gold-gradient-bg text-primary-dark font-bold py-2 px-6 rounded-full text-sm">
-                                Ver Detalle
-                            </a>
-                        </div>
-                    </div>
 
-                    <!-- Producto 2: Collar de Perlas -->
-                    <div class="bg-primary-dark border border-gray-800 rounded-xl overflow-hidden shadow-2xl transition transform hover:scale-[1.02] duration-500">
-                        <div class="h-64 bg-gray-800 flex items-center justify-center p-4">
-                            <!-- Placeholder de Imagen -->
-                            <img src="https://placehold.co/400x400/1f2937/fcd34d?text=Collar+de+Perlas" class="w-full h-full object-cover rounded-lg" alt="Collar de Perlas Cultivadas" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f2937/fcd34d?text=Collar+de+Perlas';">
-                        </div>
-                        <div class="p-6 text-center">
-                            <h3 class="text-2xl font-semibold text-accent-gold mb-2">Collar de Perlas</h3>
-                            <p class="text-gray-400 mb-4">Perlas cultivadas Akoya y cierre de Oro</p>
-                            <span class="text-2xl font-bold text-white block mb-4">S/ 2,800</span>
-                            <a href="#" class="gold-gradient-bg text-primary-dark font-bold py-2 px-6 rounded-full text-sm">
-                                Ver Detalle
-                            </a>
-                        </div>
-                    </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+                            Tu inventario seguro,<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-yalle-red via-red-400 to-rose-200">
+                                tus despachos al instante.
+                            </span>
+                        </h1>
 
-                    <!-- Producto 3: Aretes de Oro -->
-                    <div class="bg-primary-dark border border-gray-800 rounded-xl overflow-hidden shadow-2xl transition transform hover:scale-[1.02] duration-500">
-                        <div class="h-64 bg-gray-800 flex items-center justify-center p-4">
-                            <!-- Placeholder de Imagen -->
-                            <img src="https://placehold.co/400x400/1f2937/fcd34d?text=Aretes+de+Oro" class="w-full h-full object-cover rounded-lg" alt="Aretes de Oro con Esmeraldas" onerror="this.onerror=null;this.src='https://placehold.co/400x400/1f2937/fcd34d?text=Aretes+de+Oro';">
-                        </div>
-                        <div class="p-6 text-center">
-                            <h3 class="text-2xl font-semibold text-accent-gold mb-2">Aretes de Oro</h3>
-                            <p class="text-gray-400 mb-4">Oro Amarillo 24K con Esmeraldas</p>
-                            <span class="text-2xl font-bold text-white block mb-4">S/ 3,100</span>
-                            <a href="#" class="gold-gradient-bg text-primary-dark font-bold py-2 px-6 rounded-full text-sm">
-                                Ver Detalle
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sección Servicios/Acerca de -->
-        <section id="servicios" class="py-20 bg-gray-800 border-t border-b border-gray-700">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h2 class="text-4xl font-extrabold text-white mb-4">Nuestros Servicios</h2>
-                        <p class="text-gray-300 text-lg mb-6">
-                            Jamash ofrece un servicio de joyería completo, asegurando que cada pieza no solo sea hermosa, sino también personal y duradera.
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            Aumenta tus ventas e-commerce delegando la recepción, almacenamiento sectorizado, empaque con etiquetas térmicas y logística inversa a especialistas. Con **YALLE GO**, pagas solo por lo que utilizas.
                         </p>
-                        <ul class="space-y-4 text-gray-200">
-                            <li class="flex items-start">
-                                <span class="text-accent-gold mr-3">💎</span>
-                                Diseño Personalizado y Creación de Piezas Únicas
-                            </li>
-                            <li class="flex items-start">
-                                <span class="text-accent-gold mr-3">🛠️</span>
-                                Restauración y Reparación de Joyas Antiguas
-                            </li>
-                            <li class="flex items-start">
-                                <span class="text-accent-gold mr-3">🔍</span>
-                                Evaluación y Certificación de Gemas y Metales Preciosos
-                            </li>
-                            <li class="flex items-start">
-                                <span class="text-accent-gold mr-3">💍</span>
-                                Ajuste y Grabado para Anillos de Compromiso y Matrimonio
-                            </li>
-                        </ul>
+
+                        <!-- Highlights Badge Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-4 rounded-xl glass-card flex items-center gap-3">
+                                <i class="fa-solid fa-boxes-packing text-yalle-red text-2xl"></i>
+                                <div>
+                                    <div class="text-[11px] font-semibold text-slate-400">Picking & Packing</div>
+                                    <div class="text-sm font-bold text-white">S/ 3.50 x pedido</div>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl glass-card flex items-center gap-3">
+                                <i class="fa-solid fa-truck-ramp-box text-emerald-400 text-2xl"></i>
+                                <div>
+                                    <div class="text-[11px] font-semibold text-slate-400">Recojo en Ruta</div>
+                                    <div class="text-sm font-bold text-emerald-400">100% GRATIS</div>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-xl glass-card flex items-center gap-3 col-span-2 sm:col-span-1">
+                                <i class="fa-solid fa-shield-halved text-yalle-blueAccent text-2xl"></i>
+                                <div>
+                                    <div class="text-[11px] font-semibold text-slate-400">Monitoreo 24/7</div>
+                                    <div class="text-sm font-bold text-white">Cámaras WiFi HD</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Actions -->
+                        <div class="flex flex-wrap items-center gap-4 pt-4">
+                            <button onclick="switchTab('calculator')" class="px-8 py-4 rounded-xl red-gradient text-white font-bold text-sm uppercase tracking-wider hover:scale-[1.02] transition-all red-glow flex items-center gap-3">
+                                <i class="fa-solid fa-calculator text-lg"></i> Simular Costo Mensual
+                            </button>
+                            <button onclick="switchTab('portal')" class="px-6 py-4 rounded-xl bg-yalle-nightLight hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700 transition-all flex items-center gap-2">
+                                Ver Demo de Portal <i class="fa-solid fa-arrow-right text-xs text-yalle-red"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div class="bg-primary-dark p-8 rounded-xl shadow-2xl">
-                        <h3 class="text-3xl font-bold text-accent-gold mb-4">Hecho en Lima con Pasión</h3>
-                        <p class="text-gray-300 leading-relaxed">
-                            Desde nuestro taller en Lima, combinamos técnicas tradicionales con innovación moderna para forjar piezas que narran historias. Somos artesanos dedicados a la calidad, la ética y la belleza atemporal, llevando la distinción peruana a cada joya que creamos.
-                        </p>
+
+                    <!-- Right Column: Banner & Quick Launch Promos -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 border border-yalle-red/30 shadow-2xl relative">
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-lg bg-yalle-red/20 flex items-center justify-center text-yalle-red font-bold">
+                                            <i class="fa-solid fa-fire text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-white text-base">Promoción de Lanzamiento</h3>
+                                            <p class="text-xs text-slate-400">Oferta especial para tiendas virtuales</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">
+                                        VIGENTE
+                                    </span>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="p-4 rounded-xl bg-yalle-nightLight/80 border border-slate-700">
+                                        <div class="text-yalle-red font-bold text-sm mb-1 flex items-center gap-2">
+                                            <i class="fa-solid fa-tag"></i> 50% DESCUENTO EN ALMACÉN
+                                        </div>
+                                        <p class="text-xs text-slate-300">Ahorra el 50% en la tarifa de almacenamiento durante tus primeros 3 meses de operación continua.</p>
+                                    </div>
+
+                                    <div class="p-4 rounded-xl bg-yalle-red/10 border border-yalle-red/30">
+                                        <div class="text-rose-300 font-bold text-sm mb-1 flex items-center gap-2">
+                                            <i class="fa-solid fa-crown text-amber-400"></i> Beneficio "PRIMER CLIENTE"
+                                        </div>
+                                        <p class="text-xs text-slate-300"><span class="font-bold text-white">Almacenamiento 100% GRATIS</span> para la primera tienda e-commerce que firme contrato de fidelización.</p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-2 text-center space-y-3">
+                                    <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot text-yalle-red mr-1"></i> San Martín de Porres, Lima Norte - Perú</p>
+                                    <a href="https://wa.me/51912793823?text=Hola%20YALLE%20GO,%20deseo%20activar%20la%20promocion%20de%20lanzamiento" target="_blank" class="block w-full py-3.5 rounded-xl red-gradient text-white font-bold text-xs uppercase tracking-wider text-center transition-all red-glow">
+                                        <i class="fa-brands fa-whatsapp text-sm mr-1.5"></i> Reclamar Descuento
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-services" class="view-tab py-16 bg-yalle-nightLight/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-xs font-bold text-yalle-red uppercase tracking-widest mb-2">Ecosistema Logístico</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Soluciones Diseñadas para Vender Más</p>
+                    <p class="mt-4 text-slate-400 text-sm sm:text-base">Garantizamos precisión desde la recepción del inventario hasta el cliente final.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-yalle-red/60 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-yalle-red/10 border border-yalle-red/30 flex items-center justify-center text-yalle-red text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-warehouse"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">1. Almacenamiento Seguro</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Custodia en estantes metálicos sectorizados y codificados (`Anaquel A1`, `B2`). Monitoreo en tiempo real con cámaras WiFi HD las 24 horas.</p>
+                        <span class="text-xs font-semibold text-yalle-red">Estantería Codificada • Vigilancia 24/7</span>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-yalle-red/60 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-yalle-blueAccent/10 border border-yalle-blueAccent/30 flex items-center justify-center text-yalle-blueAccent text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">2. Recepción e Inbound Report</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Verificación física minuciosa de mercadería ingresante, conteo unidad por unidad e Inbound Report con evidencia fotográfica digital.</p>
+                        <span class="text-xs font-semibold text-slate-300">Conteo Físico • Evidencia Fotográfica</span>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-yalle-red/60 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">3. Picking & Packing Profesional</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Embolsado de seguridad para e-commerce, rotulado con etiquetas térmicas de código de barras (100x150mm) e inclusión de tus encartes o vouchers.</p>
+                        <span class="text-xs font-semibold text-rose-300">Etiquetas 100x150 mm • Embalaje Seguro</span>
+                    </div>
+
+                    <!-- Service Card 4 -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-yalle-red/60 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">4. Recojo de Mercadería en Ruta</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4"><span class="text-emerald-400 font-bold">100% GRATIS</span> al consolidar la ruta durante los despachos del día, aprovechando el retorno eficiente de nuestros vehículos.</p>
+                        <span class="text-xs font-semibold text-emerald-400">Sin costo adicional en ruta operativa</span>
+                    </div>
+
+                    <!-- Service Card 5 -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-yalle-red/60 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">5. Logística Inversa y Devoluciones</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Triaje e inspección técnica del producto devuelto, re-acondicionamiento (*re-packing*), re-etiquetado y re-ingreso al stock vendible.</p>
+                        <span class="text-xs font-semibold text-purple-300">Triaje Técnico • Re-packing Inmediato</span>
+                    </div>
+
+                    <!-- Service Card 6 -->
+                    <div class="glass-card p-6 rounded-2xl hover:border-yalle-red/60 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">6. Reportes Automatizados Cloud</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Sincronización en tiempo real con Google Sheets Maestro, Registro Operativo Diario y Portal de Monitoreo exclusivo para el cliente.</p>
+                        <span class="text-xs font-semibold text-amber-300">Sync 24/7 • Control Transparente</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Sección Contacto -->
-        <section id="contacto" class="py-20 bg-primary-dark">
+        <section id="tab-pricing" class="view-tab py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
-                    <h2 class="text-4xl font-extrabold text-white">Contáctanos</h2>
-                    <p class="mt-3 text-xl text-accent-gold">Visítanos en nuestra tienda en Lima o escríbenos.</p>
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold text-yalle-red uppercase tracking-widest mb-2">Tarifas Transparentes</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Tarifario Operativo B2B</p>
+                    <p class="mt-3 text-slate-400 text-sm">Pagas únicamente por las operaciones reales de tu tienda. Sin sorpresas al final del mes.</p>
                 </div>
 
-                <div class="max-w-xl mx-auto bg-gray-800 p-8 rounded-xl shadow-2xl border border-gray-700">
-                    <form onsubmit="showSuccessMessage(event)">
-                        <div class="mb-4">
-                            <label for="nombre" class="block text-sm font-medium text-gray-400">Nombre Completo</label>
-                            <input type="text" id="nombre" name="nombre" required class="mt-1 block w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white focus:ring-accent-gold focus:border-accent-gold transition duration-300">
+                <!-- Pricing Table -->
+                <div class="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-slate-700/80 glass-card mb-12">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-yalle-nightLight text-xs font-bold uppercase tracking-wider text-slate-300 border-b border-slate-700">
+                                    <th class="p-4 sm:p-5">Concepto del Servicio</th>
+                                    <th class="p-4 sm:p-5">Tarifa Base (S/)</th>
+                                    <th class="p-4 sm:p-5">Cobertura Operativa</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-sm text-slate-300">
+                                <tr class="hover:bg-yalle-nightLight/50 transition-colors">
+                                    <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-box-open text-yalle-red"></i> Despacho (*Picking & Packing*)
+                                    </td>
+                                    <td class="p-4 sm:p-5 font-bold text-yalle-red whitespace-nowrap">S/ 3.50</td>
+                                    <td class="p-4 sm:p-5 text-xs text-slate-400">Armado de empaque, bolsa de seguridad e impresión de etiqueta térmica (100x150 mm).</td>
+                                </tr>
+                                <tr class="hover:bg-yalle-nightLight/50 transition-colors">
+                                    <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-truck-loading text-yalle-blueAccent"></i> Recepción (*Inbound*)
+                                    </td>
+                                    <td class="p-4 sm:p-5 font-bold text-white whitespace-nowrap">S/ 0.50</td>
+                                    <td class="p-4 sm:p-5 text-xs text-slate-400">Por cada caja o bulto recibido, contado e inspeccionado en la mesa de control.</td>
+                                </tr>
+                                <tr class="hover:bg-yalle-nightLight/50 transition-colors">
+                                    <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-barcode text-slate-400"></i> Carga Digital x SKU
+                                    </td>
+                                    <td class="p-4 sm:p-5 font-bold text-slate-200 whitespace-nowrap">S/ 0.05</td>
+                                    <td class="p-4 sm:p-5 text-xs text-slate-400">Por cada unidad física escaneada e ingresada al sistema de inventario activo.</td>
+                                </tr>
+                                <tr class="hover:bg-yalle-nightLight/50 transition-colors">
+                                    <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-route text-emerald-400"></i> Recojo de Mercadería en Ruta
+                                    </td>
+                                    <td class="p-4 sm:p-5 font-bold text-emerald-400 whitespace-nowrap">GRATIS</td>
+                                    <td class="p-4 sm:p-5 text-xs text-slate-400">Aprovechando el retorno eficiente del vehículo durante las rutas diarias de entrega.</td>
+                                </tr>
+                                <tr class="hover:bg-yalle-nightLight/50 transition-colors">
+                                    <td class="p-4 sm:p-5 font-bold text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-rotate-left text-purple-400"></i> Procesamiento Devolución
+                                    </td>
+                                    <td class="p-4 sm:p-5 font-bold text-purple-400 whitespace-nowrap">S/ 1.50</td>
+                                    <td class="p-4 sm:p-5 text-xs text-slate-400">Inspección de triaje, re-packing, re-etiquetado y re-ingreso al inventario vendible.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions Box -->
+                <div class="max-w-4xl mx-auto p-6 rounded-2xl glass-card border border-yalle-red/30 space-y-4">
+                    <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced text-yalle-red"></i> Política Transparente sobre Devoluciones
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
+                        <div class="p-4 rounded-xl bg-yalle-nightLight/80 border border-slate-700">
+                            <span class="font-bold text-emerald-400 block mb-1">1. Error Operativo YALLE GO (S/ 0.00 Costo)</span>
+                            Si la devolución o cambio ocurre por error de nuestro almacén (SKU equivocado, empaque defectuoso), asumimos el 100% de los costos de re-empaque y flete.
                         </div>
-                        <div class="mb-4">
-                            <label for="email" class="block text-sm font-medium text-gray-400">Correo Electrónico</label>
-                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white focus:ring-accent-gold focus:border-accent-gold transition duration-300">
+                        <div class="p-4 rounded-xl bg-yalle-nightLight/80 border border-slate-700">
+                            <span class="font-bold text-amber-400 block mb-1">2. Motivo Comprador / Cliente (S/ 1.50 Tarifa)</span>
+                            Si se debe a cambio de talla solicitado por el comprador final o rechazo en puerta, aplica únicamente la tarifa estándar de S/ 1.50 por re-acondicionamiento.
                         </div>
-                        <div class="mb-6">
-                            <label for="mensaje" class="block text-sm font-medium text-gray-400">Mensaje / Consulta</label>
-                            <textarea id="mensaje" name="mensaje" rows="4" required class="mt-1 block w-full px-4 py-2 bg-gray-900 border border-gray-700 rounded-md text-white focus:ring-accent-gold focus:border-accent-gold transition duration-300"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-calculator" class="view-tab py-16 bg-yalle-nightLight/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold text-yalle-red uppercase tracking-widest mb-2">Simulador Interactivo</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Calculadora Operativa Mensual</p>
+                    <p class="mt-3 text-slate-400 text-sm">Desliza los valores para estimar el costo logístico de tu tienda en tiempo real.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto grid md:grid-cols-12 gap-8 items-start">
+                    <!-- Controls Form -->
+                    <div class="md:col-span-7 glass-card p-6 sm:p-8 rounded-2xl border border-slate-700 space-y-6">
+                        <h3 class="text-lg font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-between">
+                            <span>Volumen Operativo Estimado</span>
+                            <i class="fa-solid fa-sliders text-yalle-red"></i>
+                        </h3>
+
+                        <!-- Input 1: Despachos / Pedidos -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <label for="calc-orders" class="font-semibold text-slate-300">Pedidos Despachados (Picking & Packing)</label>
+                                <span id="val-orders" class="font-bold text-yalle-red">150 pedidos</span>
+                            </div>
+                            <input type="range" id="calc-orders" min="10" max="1000" step="10" value="150" class="w-full accent-yalle-red cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-500">
+                                <span>10 pedidos</span>
+                                <span>1,000 pedidos</span>
+                            </div>
                         </div>
-                        <button type="submit" class="w-full gold-gradient-bg text-primary-dark font-bold py-3 px-4 rounded-full shadow-lg hover:shadow-xl transition duration-300">
-                            Enviar Mensaje
+
+                        <!-- Input 2: Cajas/Bultos Recibidos -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <label for="calc-inbound" class="font-semibold text-slate-300">Cajas/Bultos Recibidos (Inbound)</label>
+                                <span id="val-inbound" class="font-bold text-slate-200">12 cajas</span>
+                            </div>
+                            <input type="range" id="calc-inbound" min="1" max="100" step="1" value="12" class="w-full accent-slate-400 cursor-pointer">
+                        </div>
+
+                        <!-- Input 3: Unidades físicas / SKUs cargados -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <label for="calc-skus" class="font-semibold text-slate-300">Unidades Físicas Ingresadas (SKU Digital)</label>
+                                <span id="val-skus" class="font-bold text-slate-300">300 unidades</span>
+                            </div>
+                            <input type="range" id="calc-skus" min="20" max="2000" step="20" value="300" class="w-full accent-slate-400 cursor-pointer">
+                        </div>
+
+                        <!-- Input 4: Devoluciones estimadas -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <label for="calc-returns" class="font-semibold text-slate-300">Devoluciones / Procesamientos</label>
+                                <span id="val-returns" class="font-bold text-purple-400">6 devoluciones</span>
+                            </div>
+                            <input type="range" id="calc-returns" min="0" max="50" step="1" value="6" class="w-full accent-purple-500 cursor-pointer">
+                        </div>
+
+                        <!-- Promo Switch Box -->
+                        <div class="p-4 rounded-xl bg-yalle-nightLight/80 border border-yalle-red/30 flex items-center justify-between">
+                            <div class="space-y-0.5">
+                                <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                                    <i class="fa-solid fa-gift text-yalle-red"></i> Promoción de Lanzamiento
+                                </div>
+                                <div class="text-[11px] text-slate-400">Aplica 50% desc. en almacenamiento inicial</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="calc-promo" class="sr-only peer" checked>
+                                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yalle-red"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Output Breakdown Card -->
+                    <div class="md:col-span-5 glass-card p-6 sm:p-8 rounded-2xl border border-yalle-red/40 space-y-6 relative overflow-hidden red-glow">
+                        <h3 class="text-lg font-bold text-white border-b border-slate-800 pb-3">Resumen Estimado</h3>
+
+                        <div class="space-y-3 text-xs text-slate-300">
+                            <div class="flex justify-between py-1 border-b border-slate-800/80">
+                                <span>Picking & Packing (S/ 3.50 c/u):</span>
+                                <span id="res-orders" class="font-bold text-white">S/ 525.00</span>
+                            </div>
+                            <div class="flex justify-between py-1 border-b border-slate-800/80">
+                                <span>Recepción Inbound (S/ 0.50 c/u):</span>
+                                <span id="res-inbound" class="font-bold text-white">S/ 6.00</span>
+                            </div>
+                            <div class="flex justify-between py-1 border-b border-slate-800/80">
+                                <span>Ingreso Digital SKU (S/ 0.05 c/u):</span>
+                                <span id="res-skus" class="font-bold text-white">S/ 15.00</span>
+                            </div>
+                            <div class="flex justify-between py-1 border-b border-slate-800/80">
+                                <span>Procesamiento Devoluciones (S/ 1.50 c/u):</span>
+                                <span id="res-returns" class="font-bold text-white">S/ 9.00</span>
+                            </div>
+                            <div class="flex justify-between py-1 border-b border-slate-800/80">
+                                <span>Recojo de Mercadería en Ruta:</span>
+                                <span class="font-bold text-emerald-400">GRATIS (S/ 0.00)</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <div class="text-xs text-slate-400">Inversión Logística Estimada / Mes</div>
+                            <div id="res-total" class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yalle-red to-rose-300">
+                                S/ 555.00
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">*Tarifas expresadas sin IGV. Descuentos aplicados.</p>
+                        </div>
+
+                        <button onclick="contactWithQuote()" class="w-full py-4 rounded-xl red-gradient text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-all red-glow flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Solicitar Propuesta Comercial
                         </button>
-                    </form>
-                    <div id="success-message" class="hidden mt-6 p-4 bg-green-900 border border-green-700 text-green-200 rounded-lg text-center font-medium">
-                        ¡Gracias! Tu mensaje ha sido enviado exitosamente. Nos pondremos en contacto pronto.
                     </div>
                 </div>
             </div>
         </section>
+
+        <section id="tab-investors" class="view-tab py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-xs font-bold text-yalle-red uppercase tracking-widest mb-2">Oportunidad de Negocio</h2>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-white">Programa de Inversionistas & Referidores</p>
+                    <p class="mt-3 text-slate-400 text-sm">Forma parte de la expansión de nuestra infraestructura logistica en Lima Norte con ROI garantizado del 25.0%.</p>
+                </div>
+
+                <!-- Budget Breakdown Table -->
+                <div class="max-w-4xl mx-auto mb-12">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-yalle-red"></i> Presupuesto de Capacidad Inicial (5 Estantes Instalados)
+                    </h3>
+                    <div class="glass-card rounded-2xl overflow-hidden border border-slate-700">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-yalle-nightLight text-slate-300 uppercase tracking-wider border-b border-slate-700">
+                                        <th class="p-3.5">Categoría</th>
+                                        <th class="p-3.5">Componentes Clave</th>
+                                        <th class="p-3.5">Monto Base</th>
+                                        <th class="p-3.5 text-yalle-red">Monto + 10% Contingencia</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800 text-slate-300">
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-white">1. Equipamiento & Tecnología</td>
+                                        <td class="p-3.5 text-slate-400">5 Estantes, Mesa packing, Impresora 110mm, Lector barras</td>
+                                        <td class="p-3.5">S/ 1,060.00</td>
+                                        <td class="p-3.5 font-bold text-white">S/ 1,166.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-white">2. Seguridad & Control</td>
+                                        <td class="p-3.5 text-slate-400">Cámara WiFi, Extintor PQS, Botiquín, Balanza 50kg</td>
+                                        <td class="p-3.5">S/ 275.00</td>
+                                        <td class="p-3.5 font-bold text-white">S/ 302.50</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-white">3. Publicidad Digital</td>
+                                        <td class="p-3.5 text-slate-400">Pauta directa en Meta Ads (FB/IG) y TikTok Ads</td>
+                                        <td class="p-3.5">S/ 200.00</td>
+                                        <td class="p-3.5 font-bold text-white">S/ 220.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-white">4. Insumos de Packing</td>
+                                        <td class="p-3.5 text-slate-400">Etiquetas 100x150mm, Bolsas seguridad, Cintas</td>
+                                        <td class="p-3.5">S/ 165.00</td>
+                                        <td class="p-3.5 font-bold text-white">S/ 181.50</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3.5 font-bold text-white">5. Branding & Caja Chica</td>
+                                        <td class="p-3.5 text-slate-400">Chalecos corporativos Yalle Go! + Fondo imprevistos</td>
+                                        <td class="p-3.5">S/ 140.00</td>
+                                        <td class="p-3.5 font-bold text-white">S/ 154.00</td>
+                                    </tr>
+                                    <tr class="bg-yalle-nightLight/80 font-bold text-sm">
+                                        <td class="p-3.5 text-yalle-red" colspan="2">TOTAL REQUERIDO</td>
+                                        <td class="p-3.5 text-white">S/ 1,840.00</td>
+                                        <td class="p-3.5 text-yalle-red">S/ 2,024.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROI Modules Grid -->
+                <div class="max-w-4xl mx-auto">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-coins text-emerald-400"></i> Modelo por Módulos de Capital (25.0% ROI)</span>
+                        <span class="text-xs px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">Plazo: 5 Meses</span>
+                    </h3>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Module A -->
+                        <div class="glass-card p-5 rounded-2xl border border-slate-700 hover:border-yalle-red transition-all">
+                            <div class="text-xs font-bold text-yalle-red uppercase tracking-wider mb-2">Inversionista A</div>
+                            <div class="text-2xl font-black text-white mb-1">S/ 420.00</div>
+                            <p class="text-[11px] text-slate-400 mb-4">Capital Aportado</p>
+                            <div class="space-y-2 text-xs border-t border-slate-800 pt-3">
+                                <div class="flex justify-between text-slate-300"><span>Retorno Mensual:</span> <span class="font-bold text-white">S/ 105.00</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Plazo:</span> <span class="font-bold text-white">5 Meses</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Ganancia Neta:</span> <span class="font-bold text-emerald-400">S/ 105.00</span></div>
+                                <div class="flex justify-between border-t border-slate-800 pt-2 font-bold text-white"><span>Total Retorno:</span> <span class="text-yalle-red">S/ 525.00</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Module B -->
+                        <div class="glass-card p-5 rounded-2xl border border-slate-700 hover:border-yalle-red transition-all">
+                            <div class="text-xs font-bold text-yalle-red uppercase tracking-wider mb-2">Inversionista B</div>
+                            <div class="text-2xl font-black text-white mb-1">S/ 420.00</div>
+                            <p class="text-[11px] text-slate-400 mb-4">Capital Aportado</p>
+                            <div class="space-y-2 text-xs border-t border-slate-800 pt-3">
+                                <div class="flex justify-between text-slate-300"><span>Retorno Mensual:</span> <span class="font-bold text-white">S/ 105.00</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Plazo:</span> <span class="font-bold text-white">5 Meses</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Ganancia Neta:</span> <span class="font-bold text-emerald-400">S/ 105.00</span></div>
+                                <div class="flex justify-between border-t border-slate-800 pt-2 font-bold text-white"><span>Total Retorno:</span> <span class="text-yalle-red">S/ 525.00</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Module C -->
+                        <div class="glass-card p-5 rounded-2xl border border-slate-700 hover:border-yalle-red transition-all">
+                            <div class="text-xs font-bold text-yalle-red uppercase tracking-wider mb-2">Inversionista C</div>
+                            <div class="text-2xl font-black text-white mb-1">S/ 420.00</div>
+                            <p class="text-[11px] text-slate-400 mb-4">Capital Aportado</p>
+                            <div class="space-y-2 text-xs border-t border-slate-800 pt-3">
+                                <div class="flex justify-between text-slate-300"><span>Retorno Mensual:</span> <span class="font-bold text-white">S/ 105.00</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Plazo:</span> <span class="font-bold text-white">5 Meses</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Ganancia Neta:</span> <span class="font-bold text-emerald-400">S/ 105.00</span></div>
+                                <div class="flex justify-between border-t border-slate-800 pt-2 font-bold text-white"><span>Total Retorno:</span> <span class="text-yalle-red">S/ 525.00</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Module D -->
+                        <div class="glass-card p-5 rounded-2xl border border-slate-700 hover:border-yalle-red transition-all">
+                            <div class="text-xs font-bold text-yalle-red uppercase tracking-wider mb-2">Inversionista D</div>
+                            <div class="text-2xl font-black text-white mb-1">S/ 420.00</div>
+                            <p class="text-[11px] text-slate-400 mb-4">Capital Aportado</p>
+                            <div class="space-y-2 text-xs border-t border-slate-800 pt-3">
+                                <div class="flex justify-between text-slate-300"><span>Retorno Mensual:</span> <span class="font-bold text-white">S/ 105.00</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Plazo:</span> <span class="font-bold text-white">5 Meses</span></div>
+                                <div class="flex justify-between text-slate-300"><span>Ganancia Neta:</span> <span class="font-bold text-emerald-400">S/ 105.00</span></div>
+                                <div class="flex justify-between border-t border-slate-800 pt-2 font-bold text-white"><span>Total Retorno:</span> <span class="text-yalle-red">S/ 525.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Referral Partner Box -->
+                    <div class="mt-8 p-6 rounded-2xl glass-card border border-yalle-red/30 space-y-3">
+                        <div class="text-yalle-red font-bold text-base flex items-center gap-2">
+                            <i class="fa-solid fa-handshake"></i> Comisiones para Inversionistas y Referidores
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4 text-xs text-slate-300 pt-2">
+                            <div class="bg-yalle-nightLight p-3.5 rounded-xl border border-slate-700">
+                                <span class="font-bold text-white block text-sm mb-1">S/ 50.00 Bono Directo</span>
+                                Por cada marca e-commerce referida que firme contrato formal con YALLE GO.
+                            </div>
+                            <div class="bg-yalle-nightLight p-3.5 rounded-xl border border-slate-700">
+                                <span class="font-bold text-white block text-sm mb-1">5% Comisión Recurrente</span>
+                                Sobre la tarifa de almacenamiento cobrada al cliente referido durante 5 meses.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-portal" class="view-tab py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Portal Banner -->
+                <div class="glass-card rounded-2xl p-6 border border-slate-700 mb-8 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl red-gradient flex items-center justify-center text-white text-xl font-bold red-glow">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-xl font-bold text-white">Mi Tienda Demo e-Commerce</h2>
+                                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">CLIENTE ACTIVO</span>
+                            </div>
+                            <p class="text-xs text-slate-400">ID Cliente: YG-2026-901 • Almacén Asignado: SMP-01 (Lima Norte)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-3 text-xs">
+                        <span class="text-slate-400 flex items-center"><i class="fa-solid fa-circle text-emerald-400 text-[8px] animate-pulse mr-1.5"></i> Google Sheets Sync Vivo</span>
+                        <button onclick="switchTab('home')" class="px-3.5 py-2 rounded-xl bg-yalle-nightLight hover:bg-slate-800 text-slate-300 font-semibold border border-slate-700">
+                            Salir del Demo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Portal Dashboard Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="glass-card p-5 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Stock Físico Almacenado</div>
+                        <div class="text-2xl font-black text-white" id="stat-stock-count">342 <span class="text-xs text-slate-400 font-normal">unidades</span></div>
+                        <div class="text-[11px] text-emerald-400 mt-2"><i class="fa-solid fa-check text-[9px]"></i> 4 SKUs sectorizados</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Despachos este Mes</div>
+                        <div class="text-2xl font-black text-yalle-red">148 <span class="text-xs text-slate-400 font-normal">pedidos</span></div>
+                        <div class="text-[11px] text-slate-300 mt-2">100% Etiquetado térmico</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Recojos en Ruta Hoy</div>
+                        <div class="text-2xl font-black text-slate-200">1 <span class="text-xs text-slate-400 font-normal">programado</span></div>
+                        <div class="text-[11px] text-emerald-400 mt-2"><i class="fa-solid fa-truck-fast"></i> Retorno Gratis</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Devoluciones en Triaje</div>
+                        <div class="text-2xl font-black text-purple-400">2 <span class="text-xs text-slate-400 font-normal">unidades</span></div>
+                        <div class="text-[11px] text-purple-300 mt-2">Re-packing listo</div>
+                    </div>
+                </div>
+
+                <!-- Portal Interactive Views & Search -->
+                <div class="grid lg:grid-cols-12 gap-8">
+                    
+                    <!-- Left: Interactive Search & Live Stock Table -->
+                    <div class="lg:col-span-8 glass-card p-6 rounded-2xl border border-slate-700 space-y-4">
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-boxes-stacked text-yalle-red"></i> Inventario Físico en Anaqueles
+                            </h3>
+                            <div class="relative">
+                                <input type="text" id="inventory-search" placeholder="Buscar SKU o Producto..." onkeyup="filterInventory()" class="w-full sm:w-64 bg-yalle-nightLight border border-slate-700 rounded-xl px-3.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-yalle-red">
+                                <i class="fa-solid fa-magnifying-glass text-slate-500 absolute right-3 top-2.5 text-xs"></i>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs border-collapse" id="portal-inventory-table">
+                                <thead>
+                                    <tr class="bg-yalle-nightLight text-slate-400 uppercase border-b border-slate-700">
+                                        <th class="p-3">SKU / Producto</th>
+                                        <th class="p-3">Ubicación Anaquel</th>
+                                        <th class="p-3">Stock Físico</th>
+                                        <th class="p-3">Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800 text-slate-300">
+                                    <tr class="inv-row hover:bg-yalle-nightLight/50 transition-colors">
+                                        <td class="p-3 font-semibold text-white">AUD-BT-001 (Audífonos Wireless Pro)</td>
+                                        <td class="p-3"><span class="px-2 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 font-mono">Anaquel A1</span></td>
+                                        <td class="p-3 font-bold text-white">85 un.</td>
+                                        <td class="p-3"><span class="text-emerald-400 font-semibold">● Óptimo</span></td>
+                                    </tr>
+                                    <tr class="inv-row hover:bg-yalle-nightLight/50 transition-colors">
+                                        <td class="p-3 font-semibold text-white">CAM-HD-04 (Cámara WiFi TP-Link)</td>
+                                        <td class="p-3"><span class="px-2 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 font-mono">Anaquel A2</span></td>
+                                        <td class="p-3 font-bold text-white">120 un.</td>
+                                        <td class="p-3"><span class="text-emerald-400 font-semibold">● Óptimo</span></td>
+                                    </tr>
+                                    <tr class="inv-row hover:bg-yalle-nightLight/50 transition-colors">
+                                        <td class="p-3 font-semibold text-white">SMART-W2 (Reloj Inteligente Fit)</td>
+                                        <td class="p-3"><span class="px-2 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 font-mono">Anaquel B1</span></td>
+                                        <td class="p-3 font-bold text-amber-400">12 un.</td>
+                                        <td class="p-3"><span class="text-amber-400 font-semibold">● Reponer Stock</span></td>
+                                    </tr>
+                                    <tr class="inv-row hover:bg-yalle-nightLight/50 transition-colors">
+                                        <td class="p-3 font-semibold text-white">MUG-TERM-09 (Mug Térmico Stainless)</td>
+                                        <td class="p-3"><span class="px-2 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 font-mono">Anaquel B2</span></td>
+                                        <td class="p-3 font-bold text-white">125 un.</td>
+                                        <td class="p-3"><span class="text-emerald-400 font-semibold">● Óptimo</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Dispatch Tracker -->
+                    <div class="lg:col-span-4 glass-card p-6 rounded-2xl border border-slate-700 space-y-4">
+                        <h3 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-yalle-red"></i> Monitoreo de Despachos
+                        </h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-yalle-nightLight border border-slate-700 flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-white">Pedido #YG-9952</div>
+                                    <div class="text-[10px] text-slate-400">Lima Norte • En Bolsa Seguridad</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold text-[10px]">LISTO EN RUTA</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-yalle-nightLight border border-slate-700 flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-white">Pedido #YG-9951</div>
+                                    <div class="text-[10px] text-slate-400">Surco • Etiqueta Térmica</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold text-[10px]">DESPACHADO</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-yalle-nightLight border border-slate-700 flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-purple-200">Devolución #YG-DEV-04</div>
+                                    <div class="text-[10px] text-purple-300">Triaje ok • Re-pack completado</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold text-[10px]">RE-INGRESADO</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="https://wa.me/51912793823?text=Hola%20YALLE%20GO,%20necesito%20programar%20un%20nuevo%20despacho" target="_blank" class="block w-full py-3 rounded-xl border border-yalle-red text-yalle-red hover:bg-yalle-red hover:text-white font-bold text-xs uppercase text-center transition-all">
+                                <i class="fa-solid fa-plus mr-1"></i> Programar Nuevo Despacho
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
-    <!-- Pie de página -->
-    <footer class="bg-gray-900 border-t border-gray-700 py-8">
+    <footer class="bg-slate-950 border-t border-slate-800 py-12 text-slate-400 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-                <!-- Columna 1: Logo y Copyright -->
-                <div>
-                    <a href="#" class="text-2xl font-extrabold tracking-wider text-accent-gold gold-text-shadow">
-                        JAMASH
-                    </a>
-                    <p class="mt-3 text-sm text-gray-400">© 2025 Jamash Joyería Fina. Todos los derechos reservados.</p>
-                </div>
-
-                <!-- Columna 2: Ubicación -->
-                <div>
-                    <h4 class="text-lg font-semibold text-white mb-3">Ubicación Central</h4>
-                    <p class="text-gray-400 text-sm">
-                        Av. Las Camelias 456<br>
-                        San Isidro, Lima, Perú<br>
-                        (Atención con previa cita)
-                    </p>
-                </div>
-
-                <!-- Columna 3: Contacto y Redes -->
-                <div>
-                    <h4 class="text-lg font-semibold text-white mb-3">Contáctanos</h4>
-                    <!-- ENLACE A WHATSAPP Y NÚMERO ACTUALIZADO -->
-                    <p class="text-gray-400 text-sm">
-                        WhatsApp: <a href="https://wa.me/51951250214" target="_blank" class="text-accent-gold hover:text-secondary-gold">+51 951 250 214</a><br>
-                        Email: info@jamashjoyeria.pe
-                    </p>
-                    <div class="mt-4 flex justify-center md:justify-start space-x-4">
-                        <!-- Iconos de Redes Sociales (usando iconos de texto/emoji como alternativa simple) -->
-                        <a href="#" class="text-xl text-accent-gold hover:text-secondary-gold transition">📘</a>
-                        <a href="#" class="text-xl text-accent-gold hover:text-secondary-gold transition">📸</a>
-                        <a href="#" class="text-xl text-accent-gold hover:text-secondary-gold transition">📌</a>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 red-gradient rounded-lg flex items-center justify-center text-white text-lg font-black">Y</div>
+                        <span class="text-lg font-black text-white">YALLE<span class="text-yalle-red">GO!</span></span>
                     </div>
+                    <p class="text-slate-400 leading-relaxed">
+                        YALLE GO Logistics S.A.C.<br>
+                        Centro Operador de Micro-Fulfillment para Tiendas Virtuales y Marcas e-Commerce.
+                    </p>
                 </div>
+
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3">Servicios Operativos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="switchTab('services')" class="hover:text-yalle-red transition-colors">Almacenamiento Codificado</a></li>
+                        <li><a href="#" onclick="switchTab('services')" class="hover:text-yalle-red transition-colors">Picking & Packing</a></li>
+                        <li><a href="#" onclick="switchTab('services')" class="hover:text-yalle-red transition-colors">Recojo en Ruta (GRATIS)</a></li>
+                        <li><a href="#" onclick="switchTab('services')" class="hover:text-yalle-red transition-colors">Logística Inversa</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3">Ubicación & Contacto</h4>
+                    <p class="mb-2"><i class="fa-solid fa-location-dot text-yalle-red mr-1.5"></i> San Martín de Porres, Lima Norte - Perú</p>
+                    <p class="mb-2"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i> (+51) 912 793 823</p>
+                    <p><i class="fa-solid fa-clock text-slate-300 mr-1.5"></i> Lun - Sáb: 8:00 AM - 7:00 PM</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white uppercase tracking-wider mb-3">Acceso Clientes</h4>
+                    <p class="mb-3">Monitorea tu inventario y despachos en tiempo real desde la nube.</p>
+                    <button onclick="switchTab('portal')" class="px-4 py-2.5 rounded-xl red-gradient text-white font-bold text-xs uppercase tracking-wider shadow-md red-glow">
+                        Entrar al Portal
+                    </button>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-900 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-slate-500">
+                <p>&copy; 2026 YALLE GO LOGISTICS S.A.C. Todos los derechos reservados.</p>
+                <p>Tu inventario seguro, tus despachos al instante.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Botón Flotante de WhatsApp (Nuevo) -->
-    <a href="https://wa.me/51951250214?text=Hola,%20estoy%20interesado%20en%20sus%20joyas." target="_blank" class="fixed bottom-6 right-6 z-50 p-4 rounded-full gold-gradient-bg shadow-2xl transition transform hover:scale-110 duration-300 group" aria-label="Chatear por WhatsApp">
-        <!-- SVG Icono de WhatsApp -->
-        <svg class="w-6 h-6 text-primary-dark" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12.001 0C6.183 0 1.5 4.683 1.5 10.501c0 2.946 1.258 5.614 3.298 7.48L3.102 21.05l3.226-1.048c1.693.923 3.663 1.458 5.673 1.458 5.817 0 10.5-4.683 10.5-10.501C22.5 4.683 17.817 0 12.001 0zm4.5 14.187c-.125.25-.375.312-.625.187-.812-.437-1.875-.937-2.937-1.375-.125-.063-.25-.125-.312-.25s-.125-.25-.062-.375c.062-.125.187-.312.312-.437s.25-.187.312-.25c.062-.063.125-.125.187-.187.187-.187.187-.312 0-.5s-.375-.937-.562-1.312c-.125-.25-.25-.312-.437-.312-.125 0-.25 0-.375.062-.125.063-.375.063-.625.312-.25.25-.687.625-.875.875-.187.187-.375.312-.375.5s.125.312.25.5c.062.125.125.187.187.25.125.125.25.25.437.437.437.437.812.875 1.187 1.187.5.5.937.625 1.312.625.187 0 .375-.062.5-.187.187-.125.437-.5.562-.75s.125-.5.125-.75z"/>
-        </svg>
-        <span class="sr-only">WhatsApp Chat</span>
-    </a>
-    
     <script>
-        // Funcionalidad del Menú Móvil
-        const menuButton = document.getElementById('menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIconOpen = document.getElementById('menu-icon-open');
-        const menuIconClose = document.getElementById('menu-icon-close');
-        const navLinks = document.querySelectorAll('#mobile-menu a');
+        // Tab Switcher Logic
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.view-tab');
+            tabs.forEach(tab => tab.classList.add('hidden'));
 
-        menuButton.addEventListener('click', () => {
-            const isExpanded = mobileMenu.classList.toggle('hidden');
-            menuIconOpen.classList.toggle('hidden', !isExpanded);
-            menuIconClose.classList.toggle('hidden', isExpanded);
-        });
+            const selectedTab = document.getElementById(`tab-${tabId}`);
+            if (selectedTab) {
+                selectedTab.classList.remove('hidden');
+            }
 
-        // Cierra el menú móvil al hacer click en un enlace
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuIconOpen.classList.remove('hidden');
-                menuIconClose.classList.add('hidden');
+            // Update Nav active styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-white', 'text-yalle-red');
+                btn.classList.add('text-slate-300');
             });
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if (activeNav) {
+                activeNav.classList.remove('text-slate-300');
+                activeNav.classList.add('text-white');
+            }
+
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Navigation Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
         });
 
-        // Mensaje de éxito del formulario
-        function showSuccessMessage(event) {
-            event.preventDefault(); // Detiene el envío real del formulario
-            
-            const successMessage = document.getElementById('success-message');
-            const form = event.target;
-            
-            // Mostrar mensaje de éxito
-            successMessage.classList.remove('hidden');
-            
-            // Opcional: limpiar el formulario después de un breve retraso
-            setTimeout(() => {
-                form.reset();
-                // Opcional: ocultar el mensaje de éxito después de 5 segundos
-                setTimeout(() => {
-                    successMessage.classList.add('hidden');
-                }, 5000);
-            }, 1000);
+        // Dynamic Interactive Calculator Logic
+        const inputOrders = document.getElementById('calc-orders');
+        const inputInbound = document.getElementById('calc-inbound');
+        const inputSkus = document.getElementById('calc-skus');
+        const inputReturns = document.getElementById('calc-returns');
+        const inputPromo = document.getElementById('calc-promo');
+
+        function updateCalculator() {
+            const orders = parseInt(inputOrders.value) || 0;
+            const inbound = parseInt(inputInbound.value) || 0;
+            const skus = parseInt(inputSkus.value) || 0;
+            const returns = parseInt(inputReturns.value) || 0;
+
+            // Render slider textual values
+            document.getElementById('val-orders').innerText = `${orders} pedidos`;
+            document.getElementById('val-inbound').innerText = `${inbound} cajas`;
+            document.getElementById('val-skus').innerText = `${skus} unidades`;
+            document.getElementById('val-returns').innerText = `${returns} devoluciones`;
+
+            // Operational Rates
+            const costOrders = orders * 3.50;
+            const costInbound = inbound * 0.50;
+            const costSkus = skus * 0.05;
+            const costReturns = returns * 1.50;
+
+            let grandTotal = costOrders + costInbound + costSkus + costReturns;
+
+            // Update breakdown display
+            document.getElementById('res-orders').innerText = `S/ ${costOrders.toFixed(2)}`;
+            document.getElementById('res-inbound').innerText = `S/ ${costInbound.toFixed(2)}`;
+            document.getElementById('res-skus').innerText = `S/ ${costSkus.toFixed(2)}`;
+            document.getElementById('res-returns').innerText = `S/ ${costReturns.toFixed(2)}`;
+
+            document.getElementById('res-total').innerText = `S/ ${grandTotal.toFixed(2)}`;
         }
+
+        // Add event listeners for dynamic computation
+        [inputOrders, inputInbound, inputSkus, inputReturns, inputPromo].forEach(elem => {
+            if(elem) elem.addEventListener('input', updateCalculator);
+        });
+
+        // WhatsApp Custom Quotation Redirect
+        function contactWithQuote() {
+            const orders = inputOrders.value;
+            const total = document.getElementById('res-total').innerText;
+            const message = encodeURIComponent(`Hola YALLE GO Logistics, calculé una propuesta en la web para ${orders} pedidos mensuales con un costo de ${total}. Me gustaría solicitar una propuesta oficial.`);
+            window.open(`https://wa.me/51912793823?text=${message}`, '_blank');
+        }
+
+        // Live Inventory Filter in Client Portal
+        function filterInventory() {
+            const input = document.getElementById('inventory-search');
+            const filter = input.value.toLowerCase();
+            const rows = document.querySelectorAll('.inv-row');
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(filter)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        // Initializer
+        window.onload = function() {
+            switchTab('home');
+            updateCalculator();
+        };
     </script>
 </body>
 </html>
